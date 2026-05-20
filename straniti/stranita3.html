@@ -1,0 +1,378 @@
+<html>
+<head>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер</title>
+    <style>
+        :root {
+            --bg-color: #fafaf6;
+            --text-color: #403e3e;
+            --card-bg: #ffffff;
+            --accent-main: #8c2d19; 
+            --accent-success: #2d6a4f; 
+            --border-color: #dcdcd8;
+        }
+
+      body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            /* Убираем flex отсюда, чтобы элементы шли друг за другом */
+        }
+
+         .nav-menu {
+            
+            text-align: center;
+            padding: 40px 0 0 0; /* Убираем отступ слева, оставляем только сверху */
+            font-size: 14px;
+        }
+
+        .nav-menu a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        .nav-menu a:hover {
+            text-decoration: underline;
+        }
+
+        #main-box {
+            margin: 60px auto; 
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.6s ease-out;
+            
+            
+            box-sizing: border-box; 
+        }
+
+        h1 {
+            font-size: 24px;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #706e6e;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .progress-container {
+            background-color: #eeeeea;
+            border-radius: 6px;
+            height: 6px;
+            width: 100%;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: var(--accent-main);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .scenario-card {
+            background-color: #f3f3ef;
+            border-left: 4px solid var(--accent-main);
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            font-style: italic;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #2b2a2a;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            text-align: left;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+
+        .option-btn:hover {
+            border-color: var(--accent-main);
+            background-color: #fafaf6;
+            transform: translateX(4px);
+        }
+
+        .option-btn.correct {
+            background-color: #e8f5e9 !important;
+            border-color: var(--accent-success) !important;
+            color: var(--accent-success);
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            background-color: #ffebee !important;
+            border-color: var(--accent-main) !important;
+            color: var(--accent-main);
+        }
+
+        .explanation-box {
+            background-color: #f4f7f5;
+            border: 1px solid var(--accent-success);
+            padding: 18px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            display: none;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #1b4332;
+            animation: slideDown 0.35s ease-out;
+        }
+
+        .next-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--text-color);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+            transition: background-color 0.2s;
+        }
+
+        .next-btn:hover {
+            background-color: var(--accent-main);
+        }
+
+        .result-screen {
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .result-score {
+            font-size: 44px;
+            font-weight: bold;
+            color: var(--accent-main);
+            margin: 20px 0;
+        }
+
+        .restart-btn {
+            background-color: transparent;
+            border: 1px solid var(--text-color);
+            color: var(--text-color);
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .restart-btn:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .shake-effect {
+            animation: shake 0.35s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav-menu">
+    <a href="..\index.html"><b>Главная</b></a>
+    <a href="stranita1.html"><b> Стивен Хассен</b></a>
+    <a href="stranita2.html"><b> Роберт Лифтон</b></a>
+</div>
+
+<div class="trainer-container" id="main-box">
+    <div id="quiz-screen">
+        <h1>Скрытые уловки: распознай культ</h1>
+        <div class="subtitle">Секты маскируют контроль под заботу и развитие. Сможете ли вы заметить манипуляцию по BITE-модели?</div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+
+        <div class="scenario-card" id="question-text"></div>
+
+        <div class="options-grid" id="options-container"></div>
+
+        <div class="explanation-box" id="explanation"></div>
+
+        <button class="next-btn" id="next-button" onclick="nextQuestion()">Продолжить анализ →</button>
+    </div>
+
+    <div id="result-screen" class="result-screen">
+        <h1>Анализ завершен</h1>
+        <p>Ваша способность замечать скрытое психологическое давление:</p>
+        <div class="result-score" id="score-text">0 / 0</div>
+        <p id="verdict-text" style="line-height: 1.5; max-width: 500px; margin: 0 auto 25px auto;"></p>
+        <button class="restart-btn" onclick="restartQuiz()">Попробовать снова</button>
+    </div>
+</div>
+
+<script>
+
+    const questions = [
+        {
+            text: "«Наш курс духовного очищения требует полной самоотдачи. Чтобы разгрузить мозг, мы временно исключим мясо, сократим сон до 4 часов для «осознанности» и займем весь день полезными для вас практиками.»",
+            options: ["B — Контроль поведения", "I — Информация", "T — Мышление", "E — Эмоции"],
+            correct: 0,
+            desc: "Анализ уловки: Это Контроль поведения (Behavior). Секта маскирует жесткую депривацию сна, диету и изнурительный график под «детокс и очищение». Физическое истощение лишает человека сил сопротивляться."
+        },
+        {
+            text: "«Твои старые друзья и родители просто не понимают твоего нового уровня развития, они тянут тебя вниз, это токсичное окружение. Я советую тебе пока ограничить с ними общение, чтобы они не разрушали твою энергетику своими сомнениями».",
+            options: ["B — Контроль поведения", "I — Информация", "T — Мышление", "E — Эмоции"],
+            correct: 1,
+            desc: "Анализ уловки: Это Информационный контроль (Information). Культ аккуратно изолирует человека от «аутсайдеров» (семьи и друзей), преподнося это как защиту от токсичности. Так адепт лишается альтернативного мнения."
+        },
+        {
+            text: "«Если у тебя возникают критические вопросы к нашему Мастеру — знай, это говорит твое старое, эгоистичное и греховное «Я». Как только появляется сомнение, сразу блокируй его: читай нашу защитную молитву. Там тв найдешь ответ.",
+            options: ["B — Контроль поведения", "I — Информация", "T — Мышление", "E — Эмоции"],
+            correct: 2,
+            desc: "Анализ уловки: Это Контроль мышления (Thought). Секта использует специфический жаргон (термины вроде «греховное Я») и монотонные трехчасовые практики как технику остановки мыслей, чтобы заблокировать критический анализ."
+        },
+        {
+            text: "«Мы — твоя единственная настоящая семья, мы так любим тебя! Но если ты сделаешь шаг назад или уйдешь от нас, то прервешь свой эволюционный цикл, тяжело заболеешь, а твоя семья может заболеть в наказание за грехи».",
+            options: ["B — Контроль поведения", "I — Информация", "T — Мышление", "E — Эмоции"],
+            correct: 3,
+            desc: "Анализ уловки: Это Эмоциональный контроль (Emotion). Здесь сочетаются «бомбардировка любовью» на старте и жестокое внушение фобий (индоктринация страха болезни и гибели вне группы) в конце."
+        }
+    ];
+
+    let currentIndex = 0;
+    let userScore = 0;
+    let isClickable = true;
+
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const explanationBox = document.getElementById("explanation");
+    const nextButton = document.getElementById("next-button");
+    const progressBar = document.getElementById("progress");
+    const mainBox = document.getElementById("main-box");
+
+    function loadQuestion() {
+        isClickable = true;
+        explanationBox.style.display = "none";
+        nextButton.style.display = "none";
+        
+        let q = questions[currentIndex];
+        questionText.innerText = q.text;
+        
+        let progressPercent = (currentIndex / questions.length) * 100;
+        progressBar.style.width = progressPercent + "%";
+
+        optionsContainer.innerHTML = "";
+        q.options.forEach((option, idx) => {
+            const btn = document.createElement("button");
+            btn.innerText = option;
+            btn.classList.add("option-btn");
+            btn.onclick = () => handleAnswer(idx, btn);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function handleAnswer(selectedIdx, clickedBtn) {
+        if (!isClickable) return;
+        isClickable = false;
+
+        let q = questions[currentIndex];
+        const allButtons = optionsContainer.getElementsByClassName("option-btn");
+
+        if (selectedIdx === q.correct) {
+            clickedBtn.classList.add("correct");
+            userScore++;
+        } else {
+            clickedBtn.classList.add("wrong");
+            allButtons[q.correct].classList.add("correct");
+            
+            mainBox.classList.add("shake-effect");
+            setTimeout(() => mainBox.classList.remove("shake-effect"), 350);
+        }
+
+        explanationBox.innerHTML = `<strong>${q.desc}</strong>`;
+        explanationBox.style.display = "block";
+        nextButton.style.display = "block";
+    }
+
+    function nextQuestion() {
+        currentIndex++;
+        if (currentIndex < questions.length) {
+            loadQuestion();
+        } else {
+            displayResults();
+        }
+    }
+
+    function displayResults() {
+        progressBar.style.width = "100%";
+        document.getElementById("quiz-screen").style.display = "none";
+        document.getElementById("result-screen").style.display = "block";
+        
+        document.getElementById("score-text").innerText = `${userScore} из ${questions.length}`;
+        
+        let finalVerdict = "";
+        if (userScore === questions.length) {
+            finalVerdict = "Отличный результат! Вы прекрасно понимаете психологию тоталитаризма Стивена Хассена и умеете отличать искреннюю заботу от скрытого деструктивного давления.";
+        } else if (userScore >= questions.length / 2) {
+            finalVerdict = "Хороший уровень бдительности. Вы распознали базовые манипуляции, но помните: в жизни культы действуют еще тоньше, маскируясь под тренинги личностного роста.";
+        } else {
+            finalVerdict = "Вам стоит быть осторожнее. Скрытые методы контроля сознания сработали, так как они были замаскированы под благие намерения. Изучите BITE-модель подробнее.";
+        }
+        document.getElementById("verdict-text").innerText = finalVerdict;
+    }
+
+    function restartQuiz() {
+        currentIndex = 0;
+        userScore = 0;
+        document.getElementById("quiz-screen").style.display = "block";
+        document.getElementById("result-screen").style.display = "none";
+        loadQuestion();
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
